@@ -1,3 +1,23 @@
+# Flashy for MSA (fork for Arabic students)
+
+A fork of [Dimagious/flashidian](https://github.com/Dimagious/flashidian) (MIT), pinned to upstream `0.11.2` at commit `ffcb52cf111f409001f5988374056321d5632211`. It is for teaching Modern Standard Arabic (fusha). Nothing is sent upstream.
+
+What this fork changes, and nothing else:
+
+- **Arabic voice.** Arabic script is detected, and the card is read with an `ar-SA` voice. A deck can still set `flashy-lang: ar`.
+- **Right-to-left cards.** Each paragraph takes its direction from its first letter, so an Arabic word is right-aligned and its English meaning stays left-aligned on the same card. Naskh-style fonts are preferred for the term.
+- **Vowel marks (tashkeel) in the quiz.** The term is hidden in its definition whether or not it carries short-vowel marks.
+- **An MSA prompt**, `prompts/arabic-msa-vocabulary.md`: paste it with a word list into any assistant and save the reply as a note. It asks for tashkeel, plural, present tense, verbal noun, root and form.
+- **A sample deck**, `docs/msa-sample-deck.md`.
+
+Not changed: the interface still ships in the seven upstream languages (no Arabic UI yet), and the MSA prompt is not yet listed in the in-app prompt picker. Install by hand from a release build (`npm ci --ignore-scripts && npm run build`, then copy `main.js`, `manifest.json`, `styles.css` into `.obsidian/plugins/flashidian/`), or with BRAT from `azjhf-dev/flashidian` once a release exists. Untested on a real device with an Arabic voice.
+
+Supply-chain note: `src/` makes no network calls and uses no `eval` or child processes. The only install scripts in the lockfile are `esbuild` and `fsevents`, both standard. Use `npm ci --ignore-scripts` if you prefer.
+
+---
+
+# Upstream README
+
 # Flashy
 
 <picture>

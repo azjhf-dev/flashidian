@@ -54,3 +54,12 @@ describe("voices", () => {
         expect(pickVoice(voices, "ru-RU")).toBeUndefined();
     });
 });
+
+describe("Arabic speech", () => {
+    it("guesses Arabic from the script and speaks it with an ar-SA voice", () => {
+        expect(speechLang("الْمَدْرَسَةُ")).toBe("ar");
+        expect(speechLang("school")).toBe("en");
+        expect(speechLang("الْمَدْرَسَةُ", "ar")).toBe("ar");
+        expect(speechLocale("ar")).toBe("ar-SA");
+    });
+});

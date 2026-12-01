@@ -33,16 +33,17 @@ export function speechText(markdown: string, isTerm: boolean): string {
 
 /**
  * The language to read a side in: the deck's own (`flashy-lang`) for the term side, else guessed from the script:
- * Cyrillic is Russian, anything else English. A voice of the wrong language reads a word as gibberish, so the guess
+ * Arabic script is Arabic, Cyrillic is Russian, anything else English. A voice of the wrong language reads a word as gibberish, so the guess
  * matters more than its precision.
  */
 export function speechLang(text: string, declared?: string): string {
     if (declared?.trim()) return declared.trim();
+    if (/[\u0600-\u06FF\u0750-\u077F]/.test(text)) return "ar";
     return /[Ѐ-ӿ]/.test(text) ? "ru" : "en";
 }
 
 const REGIONS: Record<string, string> = {
-    en: "en-US", ru: "ru-RU", es: "es-ES", de: "de-DE", fr: "fr-FR", it: "it-IT", pt: "pt-BR",
+    en: "en-US", ar: "ar-SA", ru: "ru-RU", es: "es-ES", de: "de-DE", fr: "fr-FR", it: "it-IT", pt: "pt-BR",
     ja: "ja-JP", zh: "zh-CN", ko: "ko-KR", nl: "nl-NL", pl: "pl-PL", tr: "tr-TR", uk: "uk-UA",
 };
 

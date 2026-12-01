@@ -61,7 +61,20 @@ export function plainText(text: string): string {
 export function mask(text: string, term: string): string {
     const plain = plainTerm(term);
     if (plain.length < 3 || text.trim().split(/\s+/).length <= 3) return text;
-    return text.replace(new RegExp(escapeRe(plain), "gi"), "___");
+    return text.replace(new RegExp(termPattern(plain), "gi"), "___");
+}
+
+const ARABIC_MARKS = "\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640";
+
+/**
+ * A pattern for a term. Arabic is written with or without short-vowel marks (tashkeel), so a vowelled term must also
+ * hide itself in an unvowelled sentence and the other way round: the marks are dropped from the term and allowed
+ * between its letters.
+ */
+function termPattern(plain: string): string {
+    if (!new RegExp(`[\\u0600-\\u06FF]`).test(plain)) return escapeRe(plain);
+    const bare = plain.replace(new RegExp(`[${ARABIC_MARKS}]`, "g"), "");
+    return [...bare].map((ch) => escapeRe(ch) + `[${ARABIC_MARKS}]*`).join("");
 }
 
 export interface Question<T> {

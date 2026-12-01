@@ -132,3 +132,10 @@ describe("buildQuiz", () => {
         expect(q?.labels.slice().sort()).toEqual(["stop_reason", "tool_use"]);
     });
 });
+
+describe("mask with Arabic", () => {
+    it("hides a vowelled term in an unvowelled sentence and the other way round", () => {
+        expect(mask("الطالب كتب الدرس كل يوم", "كَتَبَ")).toBe("الطالب ___ الدرس كل يوم");
+        expect(mask("the verb كَتَبَ means to write down", "كتب")).toBe("the verb ___ means to write down");
+    });
+});

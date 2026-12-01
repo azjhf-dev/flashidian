@@ -1181,3 +1181,22 @@
         transition: none;
     }
 }
+
+/* Arabic and other right-to-left text (MSA fork). Each paragraph takes its direction from its first strong letter, so
+   an Arabic term sits right-aligned and an English line stays left-aligned on the same card. */
+.flashy-term,
+.flashy-prompt,
+.flashy-answer-term,
+.flashy-scroll,
+.flashy-card .markdown-rendered p,
+.flashy-card .markdown-rendered li,
+.flashy-card .markdown-rendered td,
+.flashy-card .markdown-rendered th {
+    unicode-bidi: plaintext;
+    text-align: start;
+}
+
+.flashy-term {
+    font-family: var(--font-text), "Geeza Pro", "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
+    line-height: 1.7;
+}
