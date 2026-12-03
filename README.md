@@ -8,9 +8,9 @@ What this fork changes, and nothing else:
 - **Right-to-left cards.** Each paragraph takes its direction from its first letter, so an Arabic word is right-aligned and its English meaning stays left-aligned on the same card. Naskh-style fonts are preferred for the term.
 - **Vowel marks (tashkeel) in the quiz.** The term is hidden in its definition whether or not it carries short-vowel marks.
 - **An MSA prompt**, `prompts/arabic-msa-vocabulary.md`: paste it with a word list into any assistant and save the reply as a note. It asks for tashkeel, plural, present tense, verbal noun, root and form.
-- **A sample deck**, `docs/msa-sample-deck.md`.
+- **A sample deck**, `docs/msa-sample-deck.md`, and a 24-card starter deck, `docs/msa-starter-deck.md` (12 common form I verbs, 12 school and home nouns). These are generic beginner words, not matched to a school syllabus; check the vowel marks and plurals against your textbook before using them with students.
 
-Not changed: the interface still ships in the seven upstream languages (no Arabic UI yet), and the MSA prompt is not yet listed in the in-app prompt picker. Install by hand from a release build (`npm ci --ignore-scripts && npm run build`, then copy `main.js`, `manifest.json`, `styles.css` into `.obsidian/plugins/flashidian/`), or with BRAT from `azjhf-dev/flashidian` once a release exists. Untested on a real device with an Arabic voice.
+Not changed: the interface still ships in the seven upstream languages (no Arabic UI yet), and the MSA prompt is not yet listed in the in-app prompt picker. Install with BRAT: Settings → BRAT → Add beta plugin → `azjhf-dev/flashidian` (release `0.11.2-msa.1`). Or by hand: `npm ci --ignore-scripts && npm run build`, then copy `main.js`, `manifest.json`, `styles.css` into `.obsidian/plugins/flashidian/`. Untested on a real device with an Arabic voice.
 
 Supply-chain note: `src/` makes no network calls and uses no `eval` or child processes. The only install scripts in the lockfile are `esbuild` and `fsevents`, both standard. Use `npm ci --ignore-scripts` if you prefer.
 
